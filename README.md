@@ -37,6 +37,9 @@ Notes:
 
 - Only **activity** intents can be redirected — services and broadcast
   receivers of the old app cannot be emulated by a third-party app.
+- The `VIEW` filter includes `BROWSABLE` because Chrome adds that category to
+  every `intent://` URL it launches — a filter without it never matches
+  (`NO_MATCH_CATEGORY`), which shows up as "no app found".
 - The `VIEW` filters intentionally have no host restriction, because Connect
   servers are frequently hosted on custom domains. Trim the `<intent-filter>`
   entries in `app/src/main/AndroidManifest.xml` if you want the app to appear
@@ -90,9 +93,11 @@ keytool -genkeypair -v -keystore release.jks -alias connect \
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 
-# What Adobe Connect session links send
-# (intent://…#Intent;scheme=connectpro;package=air.com.adobe.connectpro;end):
+# Reproduce exactly what Chrome sends (Chrome adds category BROWSABLE to
+# every intent:// URL it launches, then pins the package):
+#   intent://…#Intent;scheme=connectpro;package=air.com.adobe.connectpro;end
 adb shell am start -a android.intent.action.VIEW \
+  -c android.intent.category.BROWSABLE \
   -d "connectpro://swfUrl%3Dhttps%253A%252F%252Fexample.com" \
   -p air.com.adobe.connectpro
 
