@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fallback launcher icon for API 21-25 (before adaptive icons). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Rounded square background. -->
+    <path
+        android:pathData="M 24,0 L 84,0 A 24,24 0 0 1 108,24 L 108,84 A 24,24 0 0 1 84,108 L 24,108 A 24,24 0 0 1 0,84 L 0,24 A 24,24 0 0 1 24,0 Z"
+        android:fillColor="#002619" />
+
+    <!-- Isometric cube silhouette: 54x54 centered = 50% of 108x108. -->
+    <path
+        android:pathData="M 54,27 L 81,40.5 L 81,67.5 L 54,81 L 27,67.5 L 27,40.5 Z"
+        android:fillColor="#52CCA3"
+        android:strokeColor="#C2FFEB"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner edges meeting at the front vertex. -->
+    <path
+        android:pathData="M 54,54 L 27,40.5 M 54,54 L 81,40.5 M 54,54 L 54,81"
+        android:fillColor="#00000000"
+        android:strokeColor="#C2FFEB"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
