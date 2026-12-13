@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 
 /**
  * Trampoline that redirects every intent addressed to
@@ -19,6 +20,7 @@ import android.os.Bundle;
 public class MainActivity extends Activity {
 
     static final String TARGET_PACKAGE = "com.adobe.connect.android.mobile";
+    private static final String TAG = "AdobeReconnect";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,10 +29,12 @@ public class MainActivity extends Activity {
         Intent forward = new Intent(getIntent());
         forward.setComponent(null);
         forward.setPackage(TARGET_PACKAGE);
+        Log.i(TAG, "Redirecting: " + forward);
 
         try {
             startActivity(forward);
         } catch (ActivityNotFoundException | SecurityException e) {
+            Log.i(TAG, "Forward failed (" + e + "); opening Connect directly");
             openConnectInstead();
         }
         finish();

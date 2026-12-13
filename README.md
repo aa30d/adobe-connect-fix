@@ -1,8 +1,9 @@
 # Adobe Connect fix
 
-A minimal Android app with the package name of the **original** Adobe Connect
-mobile app — `air.com.adobe.connectpro` — that forwards **every intent sent to
-it, unchanged**, to the **current** app — `com.adobe.connect.android.mobile`.
+**Adobe Reconnect** — a minimal Android app with the package name of the
+**original** Adobe Connect mobile app — `air.com.adobe.connectpro` — that
+forwards **every intent sent to it, unchanged**, to the **current** app —
+`com.adobe.connect.android.mobile`.
 
 Session links on Android still carry `&appPackage=air.com.adobe.connectpro`
 (Chrome's "Open in Application" pins that package), so the link resolves to an
@@ -88,9 +89,15 @@ keytool -genkeypair -v -keystore release.jks -alias connect \
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+
+# What Adobe Connect session links send
+# (intent://…#Intent;scheme=connectpro;package=air.com.adobe.connectpro;end):
 adb shell am start -a android.intent.action.VIEW \
-  -d "https://example.adobeconnect.com/session" \
+  -d "connectpro://swfUrl%3Dhttps%253A%252F%252Fexample.com" \
   -p air.com.adobe.connectpro
+
+# Watch the redirect happen:
+adb logcat -s AdobeReconnect
 ```
 
 The current Adobe Connect app opens with that URL.

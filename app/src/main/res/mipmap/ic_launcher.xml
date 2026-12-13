@@ -9,17 +9,22 @@
     <!-- Rounded square background. -->
     <path
         android:pathData="M 24,0 L 84,0 A 24,24 0 0 1 108,24 L 108,84 A 24,24 0 0 1 84,108 L 24,108 A 24,24 0 0 1 0,84 L 0,24 A 24,24 0 0 1 24,0 Z"
-        android:fillColor="#DA291C" />
+        android:fillColor="#002619" />
 
-    <!-- Two interlinked rings. -->
+    <!-- Isometric cube silhouette. -->
     <path
-        android:pathData="M 32,54 a 12,12 0 1,0 24,0 a 12,12 0 1,0 -24,0"
+        android:pathData="M 54,24 L 79,38 L 79,70 L 54,84 L 29,70 L 29,38 Z"
+        android:fillColor="#52CCA3"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="5"
-        android:fillColor="#00000000" />
+        android:strokeWidth="4"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner edges meeting at the front vertex. -->
     <path
-        android:pathData="M 52,54 a 12,12 0 1,0 24,0 a 12,12 0 1,0 -24,0"
+        android:pathData="M 54,54 L 29,38 M 54,54 L 79,38 M 54,54 L 54,84"
+        android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="5"
-        android:fillColor="#00000000" />
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>
