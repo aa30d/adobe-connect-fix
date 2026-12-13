@@ -1,0 +1,54 @@
+plugins {
+    id "com.android.application"
+}
+
+// Release signing is optional. When RELEASE_KEYSTORE_PATH points at a
+// keystore file (CI decodes it from repository secrets) the release APK is
+// signed; otherwise an unsigned release APK is produced.
+def releaseKeystorePath = System.getenv("RELEASE_KEYSTORE_PATH")
+def hasReleaseKeystore = releaseKeystorePath != null && !releaseKeystorePath.isEmpty()
+
+android {
+    namespace "air.com.adobe.connectpro"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "air.com.adobe.connectpro"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(releaseKeystorePath)
+                storePassword System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+// Deliberately empty: the app is a single activity on top of the Android
+// framework, so the APK stays a few KB in size.
+dependencies {
+}
